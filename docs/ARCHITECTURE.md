@@ -1,4 +1,6 @@
 # Architecture
+<img width="1344" height="880" alt="preview (2)" src="https://github.com/user-attachments/assets/aa220ddf-f580-4775-8018-4567e69e2ce8" />
+
 
 ## System diagram
 
