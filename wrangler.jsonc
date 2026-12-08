@@ -1,0 +1,32 @@
+{
+  // One deploy = Worker (API) + static React build + Durable Objects + D1.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dropday",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Client-side routes (/e/..., /admin) fall back to index.html.
+    "not_found_handling": "single-page-application",
+    // API + WebSocket requests always go to the Worker, never the asset server.
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "INVENTORY", "class_name": "InventoryDO" },
+      { "name": "QUEUE", "class_name": "QueueDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["InventoryDO", "QueueDO"] }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dropday",
+      // From `npx wrangler d1 create dropday`. If you fork this repo, create your own and replace it.
+      "database_id": "aaae8335-0ab5-4ee3-913c-2e652d8ec82d",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
